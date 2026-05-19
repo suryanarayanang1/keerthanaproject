@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us - StudySphere</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            background:#f4f7fb;
+        }
+
+        /* Header */
+
+        header{
+            background:#0f172a;
+            color:white;
+            padding:18px 50px;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            font-size:30px;
+            font-weight:bold;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+        }
+
+        nav a:hover{
+            color:#38bdf8;
+        }
+
+        /* Contact Section */
+
+        .contact-section{
+
+            min-height:90vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:40px;
+        }
+
+        .contact-box{
+
+            width:450px;
+
+            background:white;
+
+            padding:35px;
+
+            border-radius:12px;
+
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-box h2{
+
+            text-align:center;
+
+            color:#1e3a8a;
+
+            margin-bottom:15px;
+        }
+
+        .contact-box p{
+
+            text-align:center;
+
+            color:gray;
+
+            margin-bottom:25px;
+        }
+
+        .contact-box input,
+        .contact-box textarea{
+
+            width:100%;
+
+            padding:12px;
+
+            margin:10px 0;
+
+            border:1px solid #ccc;
+
+            border-radius:6px;
+
+            font-size:15px;
+        }
+
+        .contact-box textarea{
+            resize:none;
+        }
+
+        .contact-box button{
+
+            width:100%;
+
+            padding:12px;
+
+            background:#2563eb;
+
+            color:white;
+
+            border:none;
+
+            border-radius:6px;
+
+            cursor:pointer;
+
+            font-size:16px;
+        }
+
+        .contact-box button:hover{
+            background:#1d4ed8;
+        }
+
+        /* Footer */
+
+        footer{
+
+            background:#0f172a;
+
+            color:white;
+
+            text-align:center;
+
+            padding:15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="logo">
+            StudySphere
+        </div>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+            <a href="notes.html">Notes</a>
+            <a href="subjects.html">Subjects</a>
+            <a href="login.html">Login</a>
+
+        </nav>
+
+    </header>
+
+    <!-- Contact Section -->
+
+    <section class="contact-section">
+
+        <div class="contact-box">
+
+            <h2>Contact Us</h2>
+
+            <p>
+                Send your queries or feedback.
+            </p>
+
+            <form>
+
+                <input type="text"
+                       placeholder="Your Name"
+                       required>
+
+                <input type="email"
+                       placeholder="Your Email"
+                       required>
+
+                <textarea rows="5"
+                          placeholder="Your Message"
+                          required>
+                </textarea>
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 StudySphere | College Mini Project
+        </p>
+
+    </footer>
+
+</body>
+</html>

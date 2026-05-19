@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Notes</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background-color:#f4f7fc;
+        }
+
+        header{
+            background-color:#0d1b2a;
+            color:white;
+            padding:15px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        header h1{
+            font-size:28px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+        }
+
+        .title{
+            text-align:center;
+            padding:40px 20px 20px;
+        }
+
+        .title h2{
+            font-size:40px;
+            color:#0d1b2a;
+        }
+
+        .search-box{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .search-box input{
+            width:60%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:16px;
+        }
+
+        .notes-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:25px;
+            padding:20px 50px 60px;
+        }
+
+        .note-card{
+            background:white;
+            border-radius:10px;
+            padding:25px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .note-card h3{
+            color:#0d1b2a;
+            margin-bottom:10px;
+        }
+
+        .note-card p{
+            color:gray;
+            margin-bottom:20px;
+            line-height:1.5;
+        }
+
+        .download-btn{
+            background-color:#0077b6;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        footer{
+            background-color:#0d1b2a;
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <h1>Study Notes</h1>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Subjects</a>
+            <a href="#">Notes</a>
+            <a href="#">Login</a>
+        </nav>
+
+    </header>
+
+    <!-- Title -->
+
+    <section class="title">
+
+        <h2>Available Study Materials</h2>
+
+    </section>
+
+    <!-- Search Box -->
+
+    <div class="search-box">
+
+        <input type="text"
+               id="search"
+               placeholder="Search Notes..."
+               onkeyup="searchNotes()">
+
+    </div>
+
+    <!-- Notes Section -->
+
+    <section class="notes-container" id="notesList">
+
+        <div class="note-card">
+
+            <h3>Computer Networks</h3>
+
+            <p>
+                Notes about OSI Model, TCP/IP,
+                Routing and Networking concepts.
+            </p>
+
+            <button class="download-btn">
+                Download PDF
+            </button>
+
+        </div>
+
+        <div class="note-card">
+
+            <h3>DBMS</h3>
+
+            <p>
+                SQL, Normalization,
+                ER Diagram and Database concepts.
+            </p>
+
+            <button class="download-btn">
+                Download PDF
+            </button>
+
+        </div>
+
+        <div class="note-card">
+
+            <h3>Operating Systems</h3>
+
+            <p>
+                CPU Scheduling, Deadlock,
+                Memory Management and Processes.
+            </p>
+
+            <button class="download-btn">
+                Download PDF
+            </button>
+
+        </div>
+
+        <div class="note-card">
+
+            <h3>Web Technology</h3>
+
+            <p>
+                HTML, CSS, JavaScript
+                and Responsive Design notes.
+            </p>
+
+            <button class="download-btn">
+                Download PDF
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 Study Notes Website | College Mini Project
+        </p>
+
+    </footer>
+
+    <!-- JavaScript Search -->
+
+    <script>
+
+        function searchNotes() {
+
+            let input =
+                document.getElementById("search").value.toLowerCase();
+
+            let cards =
+                document.getElementsByClassName("note-card");
+
+            for(let i = 0; i < cards.length; i++) {
+
+                let text =
+                    cards[i].innerText.toLowerCase();
+
+                if(text.includes(input)) {
+                    cards[i].style.display = "block";
+                }
+                else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+    </script>
+
+</body>
+</html>
