@@ -1,0 +1,14 @@
+{
+  "name": "savio_project",
+  "version": "1.0.0",
+  "description": "My web app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.0.0",
+    "sqlite3": "^6.0.1"
+  }
+}

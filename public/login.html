@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Notes - Login</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f4f7fc;
+        }
+
+        /* Navigation Bar */
+        header{
+            background-color: #0d1b2a;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1{
+            color: white;
+            font-size: 28px;
+        }
+
+        nav a{
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+
+        nav a:hover{
+            color: #00b4d8;
+        }
+
+        /* Login Section */
+        .login-section{
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background: linear-gradient(rgba(0,0,0,0.5),
+                        rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .login-box{
+            width: 350px;
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .login-box h2{
+            margin-bottom: 20px;
+            color: #0d1b2a;
+        }
+
+        input{
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        input:focus{
+            outline: none;
+            border-color: #0077b6;
+            box-shadow: 0 0 8px rgba(0, 119, 182, 0.3);
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            background-color: #0077b6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover{
+            background-color: #0056b3;
+        }
+
+        .links{
+            margin-top: 20px;
+        }
+
+        .links p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .links a{
+            text-decoration: none;
+            color: #0077b6;
+            font-weight: bold;
+        }
+
+        .links a:hover{
+            text-decoration: underline;
+        }
+
+        /* Alert Styling */
+        .alert {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-align: left;
+            animation: fadeIn 0.4s ease;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer{
+            background-color: #0d1b2a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Study Notes</h1>
+        <nav>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <!-- Login Content -->
+    <section class="login-section">
+        <div class="login-box">
+            <div id="alert-container"></div>
+            <h2>Sign In</h2>
+            <form action="/login" method="POST">
+                <input type="text" name="username" placeholder="Username or Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <div class="links">
+                <p>Don't have an account? <a href="register.html">Register</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Study Notes Website | College Mini Project</p>
+    </footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const alertContainer = document.getElementById('alert-container');
+        
+        if (urlParams.get('registered') === 'true') {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success';
+            alert.textContent = 'Account created successfully! Please log in.';
+            alertContainer.appendChild(alert);
+        } else if (urlParams.get('error') === 'invalid') {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-danger';
+            alert.textContent = 'Invalid username/email or password.';
+            alertContainer.appendChild(alert);
+        }
+    </script>
+
+</body>
+</html>
